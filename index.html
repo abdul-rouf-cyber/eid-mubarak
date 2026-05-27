@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eid ul Adha Mubarak 🌙</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel+Decorative:wght@400;700&family=Raleway:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --gold: #D4AF37;
+    --gold-light: #F5D76E;
+    --gold-dark: #9A7D0A;
+    --emerald: #1B6B45;
+    --cream: #FDF6E3;
+    --deep: #0A0F1E;
+    --deep2: #111827;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--deep);
+    color: var(--cream);
+    font-family: 'Raleway', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  #stars-canvas {
+    position: fixed; top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0; pointer-events: none;
+  }
+
+  .lanterns {
+    position: fixed; top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 1; pointer-events: none;
+  }
+  .lantern {
+    position: absolute; bottom: -100px;
+    font-size: 2rem;
+    animation: floatUp linear infinite;
+    opacity: 0.7;
+  }
+  @keyframes floatUp {
+    0%   { transform: translateY(0) rotate(-5deg); opacity: 0.7; }
+    50%  { transform: translateY(-45vh) rotate(5deg); opacity: 0.9; }
+    100% { transform: translateY(-100vh) rotate(-3deg); opacity: 0; }
+  }
+
+  .page { position: relative; z-index: 2; }
+
+  /* ---- HERO ---- */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center; padding: 2rem 1.5rem;
+    position: relative;
+  }
+
+ 
+
+  /* Dua card sits right after moon, before Bismillah */
+  .hero-dua-card {
+    background: linear-gradient(160deg, rgba(27,107,69,0.22), rgba(10,15,30,0.55));
+    border: 1px solid rgba(212,175,55,0.3);
+    border-radius: 18px;
+    padding: 1.4rem 2.2rem 1.2rem;
+    max-width: 520px;
+    width: 92%;
+    margin: 0 auto 1.6rem;
+    position: relative;
+    animation: fadeSlideIn 1s ease forwards;
+    opacity: 0;
+    animation-delay: 0.25s;
+  }
+  .hero-dua-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    border-radius: 18px 18px 0 0;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .hero-dua-card::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+    border-radius: 0 0 18px 18px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .dua-arabic-hero {
+    font-family: 'Amiri', serif;
+    font-size: clamp(1.5rem, 4.5vw, 2.1rem);
+    color: var(--gold-light);
+    direction: rtl;
+    line-height: 1.9;
+    margin-bottom: 0.6rem;
+  }
+  .dua-roman {
+    font-family: 'Amiri', serif;
+    font-style: italic;
+    font-size: clamp(0.85rem, 2.5vw, 1rem);
+    color: rgba(253,246,227,0.6);
+    letter-spacing: 0.03em;
+  }
+
+  .bismillah {
+    font-family: 'Amiri', serif;
+    font-size: clamp(1.3rem, 4vw, 2rem);
+    color: var(--gold-light);
+    letter-spacing: 0.05em;
+    margin-bottom: 1.1rem;
+    animation: fadeSlideIn 1s ease forwards;
+    opacity: 0; animation-delay: 0.5s;
+  }
+
+  .title-main {
+    font-family: 'Cinzel Decorative', cursive;
+    font-size: clamp(2.4rem, 8vw, 5.2rem);
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 40%, var(--gold-dark) 70%, var(--gold-light) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.15;
+    animation: fadeSlideIn 1s ease forwards;
+    opacity: 0; animation-delay: 0.75s;
+  }
+
+  .title-sub {
+    font-family: 'Cinzel Decorative', cursive;
+    font-size: clamp(1.1rem, 4vw, 2.3rem);
+    color: var(--gold);
+    margin-top: 0.35rem;
+    animation: fadeSlideIn 1s ease forwards;
+    opacity: 0; animation-delay: 1s;
+  }
+
+  .ornament-line {
+    display: flex; align-items: center; gap: 1rem;
+    margin: 1.4rem auto;
+    width: min(480px, 90%);
+    animation: fadeSlideIn 1s ease forwards;
+    opacity: 0; animation-delay: 1.15s;
+  }
+  .ornament-line .line { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+  .ornament-line .diamond { color: var(--gold); font-size: 1.1rem; }
+
+  .hero-msg {
+    font-family: 'Amiri', serif;
+    font-size: clamp(1rem, 3vw, 1.35rem);
+    color: rgba(253,246,227,0.85);
+    max-width: 540px; line-height: 1.9;
+    animation: fadeSlideIn 1s ease forwards;
+    opacity: 0; animation-delay: 1.3s;
+  }
+
+  /* Two date badges side by side */
+  .date-badges {
+    display: flex; flex-wrap: wrap; gap: 0.75rem;
+    justify-content: center;
+    margin-top: 1.8rem;
+    animation: fadeSlideIn 1s ease forwards;
+    opacity: 0; animation-delay: 1.5s;
+  }
+  .date-badge {
+    background: rgba(212,175,55,0.1);
+    border: 1px solid rgba(212,175,55,0.35);
+    border-radius: 50px;
+    padding: 0.45rem 1.4rem;
+    font-size: 0.88rem;
+    color: var(--gold-light);
+    letter-spacing: 0.07em;
+    line-height: 1.6;
+    text-align: center;
+  }
+  .date-badge strong { display: block; font-size: 0.78rem; opacity: 0.7; font-weight: 400; letter-spacing: 0.05em; }
+
+  .scroll-hint {
+    position: absolute; bottom: 1.8rem; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.35rem;
+    color: rgba(212,175,55,0.45); font-size: 0.78rem; letter-spacing: 0.1em;
+    animation: bounce 2s ease-in-out infinite;
+  }
+  @keyframes bounce {
+    0%,100% { transform: translateX(-50%) translateY(0); }
+    50%      { transform: translateX(-50%) translateY(8px); }
+  }
+
+  @keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ---- DIVIDER ---- */
+  .section-divider {
+    text-align: center; padding: 0.8rem 0;
+    color: var(--gold); font-size: 1.6rem;
+    letter-spacing: 0.5rem; opacity: 0.55;
+  }
+
+  /* ---- WISHES SECTION ---- */
+  .wishes-section {
+    padding: 4rem 2rem;
+    max-width: 1000px; margin: 0 auto;
+  }
+  .section-title {
+    font-family: 'Cinzel Decorative', cursive;
+    font-size: clamp(1.3rem, 4vw, 2rem);
+    color: var(--gold); text-align: center;
+    margin-bottom: 2.8rem;
+  }
+  .wishes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.4rem;
+  }
+  .wish-card {
+    background: linear-gradient(145deg, rgba(27,107,69,0.15), rgba(10,15,30,0.6));
+    border: 1px solid rgba(212,175,55,0.2);
+    border-radius: 16px; padding: 2rem 1.5rem;
+    text-align: center;
+    transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+    position: relative; overflow: hidden;
+  }
+  .wish-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0; transition: opacity 0.4s;
+  }
+  @media (hover: hover) {
+    .wish-card:hover { transform: translateY(-6px); border-color: rgba(212,175,55,0.5); box-shadow: 0 20px 40px rgba(0,0,0,0.4), 0 0 30px rgba(212,175,55,0.1); }
+    .wish-card:hover::before { opacity: 1; }
+  }
+  .wish-icon { font-size: 2.4rem; margin-bottom: 0.9rem; }
+  .wish-title { font-family: 'Cinzel Decorative', cursive; font-size: 0.95rem; color: var(--gold-light); margin-bottom: 0.7rem; }
+  .wish-text { font-family: 'Amiri', serif; font-size: 1.05rem; color: rgba(253,246,227,0.8); line-height: 1.8; }
+
+  /* ---- PERSONALIZE SECTION ---- */
+  .personalize-section { padding: 4rem 2rem; max-width: 680px; margin: 0 auto; text-align: center; }
+  .wish-form {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(212,175,55,0.2);
+    border-radius: 20px; padding: 2.5rem 2rem; margin-top: 2rem;
+  }
+  .form-group { margin-bottom: 1.4rem; text-align: left; }
+  .form-group label { display: block; color: var(--gold-light); margin-bottom: 0.45rem; font-size: 0.88rem; letter-spacing: 0.05em; }
+  .form-group input, .form-group select {
+    width: 100%; background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(212,175,55,0.25); border-radius: 10px;
+    padding: 0.85rem 1rem; color: var(--cream);
+    font-family: 'Raleway', sans-serif; font-size: 16px;
+    outline: none; transition: border-color 0.3s;
+    -webkit-appearance: none; appearance: none;
+    min-height: 48px;
+  }
+  .form-group select {
+    padding-right: 2.8rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23D4AF37' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M3 5.5l5 5 5-5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    cursor: pointer;
+  }
+  .form-group input:focus, .form-group select:focus { border-color: var(--gold); }
+  .form-group select option { background: var(--deep2); }
+  .btn-generate {
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light));
+    border: none; border-radius: 50px; padding: 0.95rem 2.4rem;
+    font-family: 'Cinzel Decorative', cursive; font-size: 0.9rem;
+    color: var(--deep); cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s; letter-spacing: 0.05em;
+    min-height: 48px; touch-action: manipulation;
+  }
+  .btn-generate:hover { transform: scale(1.05); box-shadow: 0 10px 30px rgba(212,175,55,0.4); }
+  .btn-generate:active { transform: scale(0.98); }
+  .generated-wish {
+    margin-top: 1.8rem; padding: 1.8rem;
+    background: linear-gradient(145deg, rgba(27,107,69,0.2), rgba(212,175,55,0.05));
+    border: 1px solid rgba(212,175,55,0.35); border-radius: 16px;
+    display: none; animation: fadeSlideIn 0.6s ease forwards;
+  }
+  .generated-wish.visible { display: block; }
+  .generated-wish p { font-family: 'Amiri', serif; font-size: 1.15rem; color: var(--cream); line-height: 2; }
+  .copy-btn {
+    margin-top: 1rem; background: transparent;
+    border: 1px solid rgba(212,175,55,0.4); border-radius: 8px;
+    padding: 0.55rem 1.4rem; color: var(--gold-light);
+    cursor: pointer; font-size: 0.85rem; transition: background 0.3s;
+    min-height: 44px; touch-action: manipulation;
+  }
+  .copy-btn:hover { background: rgba(212,175,55,0.15); }
+
+  /* ---- FOOTER ---- */
+  footer {
+    text-align: center; padding: 3rem 2rem;
+    border-top: 1px solid rgba(212,175,55,0.1);
+    color: rgba(253,246,227,0.4); font-size: 0.85rem; line-height: 2.2;
+  }
+  footer span { color: var(--gold); }
+
+  #fireworks-canvas {
+    position: fixed; top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 999; pointer-events: none;
+  }
+
+  @media (max-width: 600px) {
+    .hero { padding: 2rem 1rem; justify-content: flex-start; padding-top: 3rem; }
+    .hero-dua-card { padding: 1.1rem 1.2rem; width: 96%; margin-bottom: 1.2rem; }
+    .dua-arabic-hero { font-size: 1.4rem; }
+    .dua-roman { font-size: 0.82rem; }
+    .bismillah { font-size: 1.2rem; margin-bottom: 0.9rem; }
+    .title-main { font-size: 2.6rem; }
+    .title-sub { font-size: 1.1rem; }
+    .hero-msg { font-size: 1rem; padding: 0 0.5rem; }
+    .ornament-line { margin: 1rem auto; }
+    .date-badges { flex-direction: column; align-items: center; gap: 0.6rem; }
+    .date-badge { font-size: 0.82rem; padding: 0.5rem 1rem; width: 96%; border-radius: 14px; }
+    .wishes-section { padding: 2.5rem 1rem; }
+    .wishes-grid { grid-template-columns: 1fr; gap: 1rem; }
+    .wish-card { padding: 1.5rem 1.2rem; }
+    .section-title { font-size: 1.2rem; margin-bottom: 1.8rem; }
+    .personalize-section { padding: 2.5rem 1rem; }
+    .wish-form { padding: 1.4rem 1rem; }
+    .btn-generate { width: 100%; padding: 0.9rem 1rem; font-size: 0.85rem; }
+    .generated-wish { padding: 1.2rem; }
+    .generated-wish p { font-size: 1rem; }
+    .section-divider { font-size: 1.2rem; letter-spacing: 0.3rem; }
+    footer { padding: 2rem 1rem; font-size: 0.8rem; }
+  }
+
+  @media (max-width: 380px) {
+    .title-main { font-size: 2rem; }
+    .hero-dua-card { padding: 0.9rem 1rem; }
+    .dua-arabic-hero { font-size: 1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="stars-canvas"></canvas>
+<canvas id="fireworks-canvas"></canvas>
+<div class="lanterns" id="lanterns"></div>
+
+<div class="page">
+
+  <!-- HERO -->
+  <section class="hero">
+    
+
+    <!-- Dua card — placed beautifully between moon and Bismillah -->
+    <div class="hero-dua-card">
+      <div class="dua-arabic-hero">تَقَبَّلَ اللَّهُ مِنَّا وَمِنْكُمْ</div>
+      <div class="dua-roman">May Allah accept from us and from you</div>
+    </div>
+
+    <p class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+    <h1 class="title-main">Eid ul Adha</h1>
+    <h2 class="title-sub">Mubarak</h2>
+
+    <div class="ornament-line">
+      <span class="line"></span>
+      <span class="diamond">✦ ✦ ✦</span>
+      <span class="line"></span>
+    </div>
+
+    <p class="hero-msg">
+      May Allah accept your sacrifices, bless your family with peace and prosperity,<br>
+      and shower His endless mercy upon the entire Ummah on this blessed day.
+    </p>
+
+    <!-- Two date badges -->
+    <div class="date-badges">
+      <div class="date-badge">
+        🌙 &nbsp; <strong>27 May 2026 &nbsp;·&nbsp; 10 Dhul Hijjah 1447 AH</strong>
+        Saudi Arabia · UAE · Poland · Australia · USA &amp; most of the world
+      </div>
+      <div class="date-badge">
+        🕌 &nbsp; <strong>28 May 2026 &nbsp;·&nbsp; 11 Dhul Hijjah 1447 AH</strong>
+        India 
+      </div>
+    </div>
+
+    
+  </section>
+
+  <div class="section-divider">✦ &nbsp; ✦ &nbsp; ✦</div>
+
+  <!-- 4 BLESSING CARDS -->
+  <section class="wishes-section">
+    <h2 class="section-title">Eid Blessings</h2>
+    <div class="wishes-grid">
+      <div class="wish-card">
+        <div class="wish-icon">🤲</div>
+        <div class="wish-title">Peace &amp; Mercy</div>
+        <p class="wish-text">May Allah's infinite mercy rain upon your home and heart, and may His salam fill every corner of your life on this Eid ul Adha.</p>
+      </div>
+      <div class="wish-card">
+        <div class="wish-icon">🕌</div>
+        <div class="wish-title">Sacrifice &amp; Devotion</div>
+        <p class="wish-text">May the spirit of Ibrahim (AS) and his unwavering submission to Allah inspire our hearts to give, trust, and surrender with love.</p>
+      </div>
+      <div class="wish-card">
+        <div class="wish-icon">❤️</div>
+        <div class="wish-title">Family &amp; Joy</div>
+        <p class="wish-text">May your home overflow with laughter, warmth, and the fragrance of Eid. May every loved one around your table feel truly blessed.</p>
+      </div>
+      <div class="wish-card">
+        <div class="wish-icon">🌍</div>
+        <div class="wish-title">Unity of Ummah</div>
+        <p class="wish-text">May this Eid strengthen the bond of brotherhood across all borders, and bring peace, healing, and compassion to every soul on earth.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider">✦ &nbsp; ✦ &nbsp; ✦</div>
+
+  <!-- PERSONAL WISH GENERATOR -->
+  <section class="personalize-section">
+    <h2 class="section-title">Send a Personal Wish</h2>
+    <div class="wish-form">
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" id="sender-name" placeholder="e.g. Ahmed" maxlength="30"/>
+      </div>
+      <div class="form-group">
+        <label>Recipient's Name</label>
+        <input type="text" id="recv-name" placeholder="e.g. Family, Best Friend…" maxlength="30"/>
+      </div>
+      <div class="form-group">
+        <label>Tone</label>
+        <select id="wish-tone">
+          <option value="warm">Warm &amp; Heartfelt</option>
+          <option value="formal">Formal &amp; Respectful</option>
+          <option value="poetic">Poetic &amp; Spiritual</option>
+          <option value="fun">Joyful &amp; Celebratory</option>
+        </select>
+      </div>
+      <button class="btn-generate" onclick="generateWish()">✨ Generate Wish</button>
+
+      <div class="generated-wish" id="generated-wish">
+        <p id="wish-output"></p>
+        <button class="copy-btn" onclick="copyWish()">📋 Copy Wish</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>🌙 &nbsp; <span>Eid ul Adha Mubarak — 1447 AH / 2026 </span> &nbsp; 🌙</p>
+    <p>Made with <span>♥</span>  by Abdul Rouf Qureshi </p>
+	<p>May Allah bless every soul reading this</p>
+  </footer>
+
+</div><!-- end .page -->
+
+<script>
+/* STARFIELD */
+(function(){
+  const cv = document.getElementById('stars-canvas'), ctx = cv.getContext('2d');
+  let stars=[], W, H;
+  function resize(){ W=cv.width=innerWidth; H=cv.height=innerHeight; }
+  resize(); addEventListener('resize', resize);
+  function init(){
+    stars=[];
+    for(let i=0;i<200;i++) stars.push({x:Math.random()*W, y:Math.random()*H, r:Math.random()*1.5+0.3, speed:Math.random()*0.008+0.002, phase:Math.random()*Math.PI*2});
+  }
+  init();
+  let t=0;
+  (function draw(){
+    ctx.clearRect(0,0,W,H); t+=0.01;
+    stars.forEach(s=>{
+      const a=0.3+0.7*Math.abs(Math.sin(t*s.speed*60+s.phase));
+      ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(245,215,110,${a*0.8})`; ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  })();
+})();
+
+/* FLOATING LANTERNS */
+(function(){
+  const cont=document.getElementById('lanterns');
+  const emoji=['🏮','⭐','🌟','✨','🌙','💫'];
+  function make(){
+    const el=document.createElement('span'); el.className='lantern';
+    el.textContent=emoji[Math.random()*emoji.length|0];
+    el.style.left=Math.random()*100+'vw';
+    el.style.fontSize=(1.2+Math.random()*1.4)+'rem';
+    const d=8+Math.random()*10;
+    el.style.animationDuration=d+'s';
+    el.style.animationDelay=(Math.random()*4)+'s';
+    cont.appendChild(el);
+    setTimeout(()=>el.remove(),(d+5)*1000);
+  }
+  for(let i=0;i<8;i++) setTimeout(make,i*700);
+  setInterval(make,2000);
+})();
+
+/* WISH GENERATOR */
+const wishes={
+  warm:[
+    "Dearest {recv}, on this blessed Eid ul Adha 1447 AH, may Allah shower you with endless joy, peace, and love. Your warmth is a gift to everyone around you. Taqabbalallahu minnaa wa minkum! With all my love — {sender}",
+    "To my dear {recv}, may this Eid fill your heart with happiness and your home with golden light and laughter. May Allah bless you in every beautiful way. Eid Mubarak from the bottom of my heart — {sender}"
+  ],
+  formal:[
+    "Dear {recv}, on this auspicious occasion of Eid ul Adha 1447 AH, I extend my sincerest greetings and prayers. May Allah accept our sacrifices and grant us all His boundless mercy. Taqabbalallahu minnaa wa minkum. With respect — {sender}",
+    "To {recv}, may the spirit of Ibrahim's (AS) devotion inspire us all on this holy day. Wishing you and your family peace, good health, and abundant blessings. Eid ul Adha Mubarak — {sender}"
+  ],
+  poetic:[
+    "O {recv}, as the blessed moon of Dhul Hijjah graces the sky and the fragrance of Eid fills the air, may your soul be bathed in divine light and every dua you whisper ascend like incense to the heavens. Eid Mubarak, always — {sender}",
+    "Dear {recv}, on this day when devotion meets the sacred dawn of 10 Dhul Hijjah 1447, may Allah's mercy wrap around you like a shawl woven from a thousand stars. May every prayer reach His throne. — {sender}"
+  ],
+  fun:[
+    "Eid Mubarak {recv}!! 🎉🌙 Hope you're ready for amazing biryani, sweet sheer khurma, and all the beautiful chaos of Eid! May Allah bless you big and may this day be your happiest yet! Love ya — {sender} 🥳",
+    "Yoooo {recv}! Eid ul Adha 1447 is HERE! 🎊🌟 Wishing you the best food, the best company, and all your duas answered. May Allah keep you smiling always! Loads of love — {sender} ❤️"
+  ]
+};
+
+function generateWish(){
+  const s=document.getElementById('sender-name').value.trim()||'Your Friend';
+  const r=document.getElementById('recv-name').value.trim()||'Dear One';
+  const t=document.getElementById('wish-tone').value;
+  const pool=wishes[t];
+  let msg=pool[Math.random()*pool.length|0];
+  msg=msg.replace(/{recv}/g,r).replace(/{sender}/g,s);
+  document.getElementById('wish-output').textContent=msg;
+  const box=document.getElementById('generated-wish');
+  box.classList.add('visible');
+  box.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function copyWish(){
+  const text=document.getElementById('wish-output').textContent;
+  navigator.clipboard.writeText(text).then(()=>{
+    const btn=document.querySelector('.copy-btn');
+    btn.textContent='✅ Copied!';
+    setTimeout(()=>btn.textContent='📋 Copy Wish',2000);
+  });
+}
+
+/* FIREWORKS — triggered manually on page load since eid is today! */
+function launchFireworks(){
+  const cv=document.getElementById('fireworks-canvas'), ctx=cv.getContext('2d');
+  cv.width=innerWidth; cv.height=innerHeight;
+  const pts=[]; const cols=['#D4AF37','#F5D76E','#2ECC71','#1B6B45','#FFFFFF','#FFD700'];
+  function spawn(){
+    const x=Math.random()*cv.width, y=Math.random()*cv.height*0.6;
+    for(let i=0;i<50;i++){
+      const a=(Math.PI*2/50)*i, sp=2+Math.random()*4;
+      pts.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1,color:cols[Math.random()*cols.length|0],size:Math.random()*3+1});
+    }
+  }
+  for(let i=0;i<5;i++) setTimeout(spawn,i*400);
+  const iv=setInterval(spawn,1500); setTimeout(()=>clearInterval(iv),10000);
+  (function loop(){
+    ctx.fillStyle='rgba(10,15,30,0.15)'; ctx.fillRect(0,0,cv.width,cv.height);
+    for(let i=pts.length-1;i>=0;i--){
+      const p=pts[i]; p.x+=p.vx; p.y+=p.vy; p.vy+=0.05; p.life-=0.012;
+      if(p.life<=0){pts.splice(i,1);continue;}
+      ctx.globalAlpha=p.life; ctx.fillStyle=p.color;
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.size,0,Math.PI*2); ctx.fill();
+    }
+    ctx.globalAlpha=1;
+    if(pts.length>0) requestAnimationFrame(loop);
+    else ctx.clearRect(0,0,cv.width,cv.height);
+  })();
+}
+
+/* Since it's Eid time, launch fireworks on load! */
+setTimeout(launchFireworks, 1800);
+
+/* SCROLL REVEAL */
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.style.opacity='1'; e.target.style.transform='translateY(0)'; }});
+},{threshold:0.12});
+document.querySelectorAll('.wish-card').forEach(el=>{
+  el.style.opacity='0'; el.style.transform='translateY(30px)';
+  el.style.transition='opacity 0.7s ease, transform 0.7s ease';
+  obs.observe(el);
+});
+</script>
+</body>
+</html>
